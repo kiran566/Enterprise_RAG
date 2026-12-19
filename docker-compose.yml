@@ -1,0 +1,80 @@
+# ==============================================================================
+# Enterprise RAG — Local & Self-Hosted Infrastructure (Docker Compose)
+# ==============================================================================
+# Built with Compose profiles so you only run what your current stage needs
+# (important on 8 GB RAM laptops!).
+#
+# Examples:
+#   Stage 2 (Postgres only):   docker compose --profile postgres up -d
+#   Stage 4 (PG + Qdrant):     docker compose --profile postgres --profile qdrant up -d
+#   Stage 10 (All infra):      docker compose --profile all up -d
+#   Stop everything:           docker compose --profile all down
+# ==============================================================================
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: rag-postgres
+    profiles: ["postgres", "all"]
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-enterprise_rag}
+      POSTGRES_USER: ${POSTGRES_USER:-rag_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change_me}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-rag_user} -d ${POSTGRES_DB:-enterprise_rag}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    mem_limit: 512m
+    networks:
+      - rag-network
+
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: rag-qdrant
+    profiles: ["qdrant", "all"]
+    restart: unless-stopped
+    ports:
+      - "6333:6333" # REST API + Web Dashboard (http://localhost:6333/dashboard)
+      - "6334:6334" # gRPC API (faster bulk upserts)
+    volumes:
+      - qdrant_data:/qdrant/storage
+    mem_limit: 1g
+    networks:
+      - rag-network
+
+  redis:
+    image: redis:7-alpine
+    container_name: rag-redis
+    profiles: ["redis", "all"]
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory", "256mb", "--maxmemory-policy", "allkeys-lru"]
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    mem_limit: 300m
+    networks:
+      - rag-network
+
+  # Note: The FastAPI app (`api`) and optional background worker (`worker`)
+  # containers + Dockerfile will be added in Stage 12 once the API is built.
+
+volumes:
+  postgres_data:
+  qdrant_data:
+  redis_data:
+
+networks:
+  rag-network:
+    driver: bridge
