@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 819.26125 471.6" width="819.26125" height="471.6" style="--bg:#18181B;--fg:#F4F4F5;--line:#71717A;--muted:#A1A1AA;--surface:#27272A;--border:#3F3F46;background:var(--bg)">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap');
+  text { font-family: 'Inter', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="1" refY="2.5" orient="auto-start-reverse">
+    <polygon points="8 0, 0 2.5, 8 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<g class="subgraph" data-id="Net" data-label="Private Docker Network (rag-network)">
+  <rect x="201.58024999999998" y="215.80000000000004" width="577.681" height="110.9" rx="0" ry="0" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="201.58024999999998" y="215.80000000000004" width="577.681" height="28" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="213.58024999999998" y="229.80000000000004" font-size="12" font-weight="600" fill="var(--_text-sec)" dy="4.199999999999999">Private Docker Network (rag-network)</text>
+</g>
+<polyline class="edge" data-from="Client" data-to="API" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="471.6280499999999,76.9 471.6280499999999,124.9" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="API" data-to="LLM" data-style="dotted" data-arrow-start="false" data-arrow-end="true" data-label="HTTPS" points="398.57744999999994,161.8 398.57744999999994,173.8 112.84500000000001,173.8 112.845,256.95000000000005" fill="none" stroke="var(--_line)" stroke-width="1" stroke-dasharray="4 4" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="API" data-to="PG" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="447.27784999999994,161.8 447.27784999999994,197.80000000000004 298.57624999999996,197.80000000000004 298.57624999999996,256.95000000000005" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="API" data-to="QD" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="495.9782499999999,161.8 495.9782499999999,197.80000000000004 501.53575,197.80000000000004 501.53575,256.95000000000005" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="API" data-to="RD" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="544.6786499999998,161.8 544.6786499999998,197.80000000000004 693.3802499999999,197.80000000000004 693.3802499999999,256.95000000000005" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="PG" data-to="VP" data-style="solid" data-arrow-start="false" data-arrow-end="false" points="298.57624999999996,307.85 298.57624999999996,368.70000000000005 301.7255,368.70000000000005 301.7255,380.70000000000005" fill="none" stroke="var(--_line)" stroke-width="1" />
+<polyline class="edge" data-from="QD" data-to="VQ" data-style="solid" data-arrow-start="false" data-arrow-end="false" points="501.53575,307.85 501.53575,380.70000000000005" fill="none" stroke="var(--_line)" stroke-width="1" />
+<polyline class="edge" data-from="RD" data-to="VR" data-style="solid" data-arrow-start="false" data-arrow-end="false" points="693.3802499999999,307.85 693.3802499999998,380.70000000000005" fill="none" stroke="var(--_line)" stroke-width="1" />
+<g class="edge-label" data-from="API" data-to="LLM" data-label="HTTPS">
+  <rect x="85.84500000000001" y="180.8" width="53.29" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="112.49000000000001" y="195.95000000000002" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">HTTPS</text>
+</g>
+<g class="node" data-id="Client" data-label="Browser / Client" data-shape="rectangle">
+  <rect x="404.34054999999995" y="40" width="134.575" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="471.6280499999999" y="58.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Browser / Client</text>
+</g>
+<g class="node" data-id="API" data-label="FastAPI Container (Stage 12, :8000)" data-shape="rectangle">
+  <rect x="349.87704999999994" y="124.9" width="243.50199999999995" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="471.6280499999999" y="143.35000000000002" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">FastAPI Container (Stage 12, :8000)</text>
+</g>
+<g class="node" data-id="VP" data-label="Volume: postgres_data" data-shape="cylinder">
+  <rect x="213.69000000000003" y="387.70000000000005" width="176.07099999999997" height="36.900000000000006" fill="var(--_node-fill)" stroke="none" />
+  <line x1="213.69000000000003" y1="387.70000000000005" x2="213.69000000000003" y2="424.6" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <line x1="389.76099999999997" y1="387.70000000000005" x2="389.76099999999997" y2="424.6" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <ellipse cx="301.7255" cy="424.6" rx="88.03549999999998" ry="7" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <ellipse cx="301.7255" cy="387.70000000000005" rx="88.03549999999998" ry="7" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="301.7255" y="406.15000000000003" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Volume: postgres_data</text>
+</g>
+<g class="node" data-id="VQ" data-label="Volume: qdrant_data" data-shape="cylinder">
+  <rect x="420.91025" y="387.70000000000005" width="161.251" height="36.900000000000006" fill="var(--_node-fill)" stroke="none" />
+  <line x1="420.91025" y1="387.70000000000005" x2="420.91025" y2="424.6" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <line x1="582.16125" y1="387.70000000000005" x2="582.16125" y2="424.6" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <ellipse cx="501.53575" cy="424.6" rx="80.6255" ry="7" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <ellipse cx="501.53575" cy="387.70000000000005" rx="80.6255" ry="7" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="501.53575" y="406.15000000000003" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Volume: qdrant_data</text>
+</g>
+<g class="node" data-id="VR" data-label="Volume: redis_data" data-shape="cylinder">
+  <rect x="616.4597499999999" y="387.70000000000005" width="153.841" height="36.900000000000006" fill="var(--_node-fill)" stroke="none" />
+  <line x1="616.4597499999999" y1="387.70000000000005" x2="616.4597499999999" y2="424.6" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <line x1="770.3007499999999" y1="387.70000000000005" x2="770.3007499999999" y2="424.6" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <ellipse cx="693.3802499999999" cy="424.6" rx="76.9205" ry="7" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <ellipse cx="693.3802499999999" cy="387.70000000000005" rx="76.9205" ry="7" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="693.3802499999999" y="406.15000000000003" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Volume: redis_data</text>
+</g>
+<g class="node" data-id="LLM" data-label="Groq / OpenAI API" data-shape="rectangle">
+  <rect x="40" y="256.95000000000005" width="145.69" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="112.845" y="275.40000000000003" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Groq / OpenAI API</text>
+</g>
+<g class="node" data-id="PG" data-label="rag-postgres (:5432)" data-shape="cylinder">
+  <rect x="217.58024999999998" y="263.95000000000005" width="161.99200000000002" height="36.900000000000006" fill="var(--_node-fill)" stroke="none" />
+  <line x1="217.58024999999998" y1="263.95000000000005" x2="217.58024999999998" y2="300.85" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <line x1="379.57225" y1="263.95000000000005" x2="379.57225" y2="300.85" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <ellipse cx="298.57624999999996" cy="300.85" rx="80.99600000000001" ry="7" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <ellipse cx="298.57624999999996" cy="263.95000000000005" rx="80.99600000000001" ry="7" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="298.57624999999996" y="282.40000000000003" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">rag-postgres (:5432)</text>
+</g>
+<g class="node" data-id="QD" data-label="rag-qdrant (:6333 / :6334)" data-shape="cylinder">
+  <rect x="407.57224999999994" y="263.95000000000005" width="187.927" height="36.900000000000006" fill="var(--_node-fill)" stroke="none" />
+  <line x1="407.57224999999994" y1="263.95000000000005" x2="407.57224999999994" y2="300.85" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <line x1="595.49925" y1="263.95000000000005" x2="595.49925" y2="300.85" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <ellipse cx="501.53574999999995" cy="300.85" rx="93.9635" ry="7" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <ellipse cx="501.53574999999995" cy="263.95000000000005" rx="93.9635" ry="7" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="501.53574999999995" y="282.40000000000003" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">rag-qdrant (:6333 / :6334)</text>
+</g>
+<g class="node" data-id="RD" data-label="rag-redis (:6379)" data-shape="cylinder">
+  <rect x="623.49925" y="263.95000000000005" width="139.762" height="36.900000000000006" fill="var(--_node-fill)" stroke="none" />
+  <line x1="623.49925" y1="263.95000000000005" x2="623.49925" y2="300.85" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <line x1="763.26125" y1="263.95000000000005" x2="763.26125" y2="300.85" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <ellipse cx="693.3802499999999" cy="300.85" rx="69.881" ry="7" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <ellipse cx="693.3802499999999" cy="263.95000000000005" rx="69.881" ry="7" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="693.3802499999999" y="282.40000000000003" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">rag-redis (:6379)</text>
+</g>
+</svg>
