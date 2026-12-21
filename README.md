@@ -30,7 +30,7 @@ A production-oriented Enterprise Retrieval-Augmented Generation (RAG) platform b
 
 ## Roadmap Status
 - [x] **Stage 0:** Architecture, high-level design & folder skeleton
-- [ ] **Stage 1:** Document Ingestion and Parsing
+- [x] **Stage 1:** Document Ingestion and Parsing
 - [ ] **Stage 2:** Metadata Extraction and PostgreSQL
 - [ ] **Stage 3:** Chunking Strategies
 - [ ] **Stage 4:** Embeddings and Qdrant Vector DB
